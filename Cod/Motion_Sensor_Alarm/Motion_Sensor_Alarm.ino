@@ -71,7 +71,7 @@ void loop() {
   if (!ready) {
     if (now < WARMUP_MS) return;   // ignora senzorul cat se stabilizeaza
     ready = true;
-    Serial.println("System Ready - Monitoring...");
+    Serial.println(armed ? "System Ready - Monitoring..." : "System Ready - DISARMED");
   }
 
   if (!armed) return;
