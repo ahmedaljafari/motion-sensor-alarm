@@ -4,6 +4,8 @@
 
 Proiect de semestru la disciplina Microprocesoare, structuri și aplicații II. Senzorul PIR detectează mișcarea, iar placa aprinde un LED și pornește un buzzer. Un buton armează și dezarmează sistemul.
 
+**[Simularea interactivă și videoclipurile](https://ahmedaljafari.github.io/motion-sensor-alarm/)** | Lucrarea: [română](Lucrare/Lucrare_Alarma_PIR_RO.pdf), [engleză](Lucrare/Lucrare_Alarma_PIR_EN.pdf)
+
 ![Vederea explodată](Imagini/Vedere_explodata.png)
 
 ## Conexiuni
@@ -25,6 +27,7 @@ Proiect de semestru la disciplina Microprocesoare, structuri și aplicații II. 
 | `Cod/` | programul Arduino |
 | `PCB/` | placa KiCad (rotundă, 100 mm, 2 straturi) și fișierele Gerber |
 | `Simulare/` | simularea programului (Node.js) și a etajului de ieșire (ngspice) |
+| `Lucrare/` | lucrarea în română și în engleză |
 | `docs/` | pagina cu simularea interactivă și cele două videoclipuri |
 | `Imagini/` | schema, PCB-ul și ansamblul 3D |
 
