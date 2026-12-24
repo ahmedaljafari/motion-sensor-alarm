@@ -27,8 +27,9 @@ Proiect de semestru la disciplina Microprocesoare, structuri și aplicații II. 
 | `Cod/` | programul Arduino |
 | `PCB/` | placa KiCad (rotundă, 100 mm, 2 straturi) și fișierele Gerber |
 | `Simulare/` | simularea programului (Node.js) și a etajului de ieșire (ngspice) |
+| `Cirkit/` | schema de cablare și simularea din Cirkit Designer (cu ESP32, deoarece platforma nu simulează ESP8266) |
 | `Lucrare/` | lucrarea în română și în engleză |
-| `docs/` | pagina cu simularea interactivă și cele două videoclipuri |
+| `docs/` | pagina cu simularea interactivă și cele trei videoclipuri |
 | `Imagini/` | schema, PCB-ul și ansamblul 3D |
 
 ![PCB](Imagini/PCB_3D.png)

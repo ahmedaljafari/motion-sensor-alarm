@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Simulare alarmă PIR</title>
-<meta name="claude:search" content="Simulare interactivă a unei alarme cu senzor de mișcare PIR și NodeMCU ESP8266, în română. Vizitatorul pornește mișcarea, apasă butonul de armare și vede LED-ul, buzzerul, monitorul serial și semnalele în timp. Include cele două videoclipuri ale proiectului. Fond alb, accente roșii.">
+<meta name="claude:search" content="Simulare interactivă a unei alarme cu senzor de mișcare PIR și NodeMCU ESP8266, în română. Vizitatorul pornește mișcarea, apasă butonul de armare și vede LED-ul, buzzerul, monitorul serial și semnalele în timp. Include cele trei videoclipuri ale proiectului. Fond alb, accente roșii.">
 <style>:root{color-scheme:light dark;--bg:light-dark(#fff,#121214);--ink:light-dark(#19191c,#f0f0f2);--mut:light-dark(#5c5c62,#aaaab2);--ln:light-dark(#d9d9de,#3a3a40);--red:light-dark(#b40000,#ff5a50);--sky:light-dark(#e3e9ef,#20262e);--flo:light-dark(#c9bdae,#3b342c);--cone:light-dark(#c8d9ea,#2d4052)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Arial,Helvetica,sans-serif;border-top:8px solid var(--red)}
@@ -15,6 +15,7 @@ svg{display:block;width:100%;height:auto;background:var(--sky)}pre{margin:0;back
 <p class="m">Simulare: pinii sunt virtuali, iar montajul fizic nu a fost testat încă. Pe placa reală, senzorul își ține ieșirea activă încă un timp, reglat din potențiometru.</p>
 <h2 id="video-final">Videoclipul 1: varianta finală</h2><video controls preload="metadata" src="Video_Alarma_PIR_v3.mp4"></video><p class="m">PCB-ul proiectat în KiCad, conceptul inițial, ansamblul SolidWorks cu vederea explodată și simulările. Durata: 2 min 34 s.</p>
 <h2 id="video-concept">Videoclipul 2: conceptul inițial</h2><video controls preload="metadata" src="Video_Concept_Initial.mp4"></video><p class="m">Prima idee a proiectului. Pinii, carcasa și PCB-ul diferă de varianta finală. Durata: 38 s.</p>
+<h2 id="video-cirkit">Videoclipul 3: simularea în Cirkit Designer</h2><video controls preload="metadata" src="Simulare_Cirkit.mp4"></video><p class="m">Codul rulează în simulator pe o placă ESP32, cu aceleași numere GPIO, deoarece Cirkit nu simulează ESP8266. Fără sunet. Durata: 1 min 33 s.</p>
 </main><script>{
 const $=i=>document.getElementById(i);let t,out,ser,ev,fw,mo=0,bu=0,ac,os,last=0,walk=0;
 const api={D1:5,D2:4,D5:14,D6:12,HIGH:1,LOW:0,INPUT:0,OUTPUT:1,INPUT_PULLUP:2,millis:()=>t,pinMode(){},digitalWrite:(p,v)=>{out[p]=v},digitalRead:p=>p===5?mo:(t<bu?0:1),Serial:{begin(){},println:x=>{if(x!==undefined){ser.push((t/1000).toFixed(2).padStart(7)+'  '+x);$('se').textContent='Serial Monitor, 115200 baud\n'+ser.slice(-60).join('\n');$('se').scrollTop=1e6}}}};
