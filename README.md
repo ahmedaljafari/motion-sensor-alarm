@@ -18,9 +18,9 @@ Proiect de semestru la disciplina Microprocesoare, structuri și aplicații II. 
 | D6 (GPIO12) | baza tranzistorului BC547, prin R1 = 1 kΩ; R3 = 4,7 kΩ la masă |
 | VIN | +5 V pentru senzor și buzzer |
 
-> **R3 trebuie să fie 4,7 kΩ.** Schema, placa și imaginile (Rev 1.0) arată încă valoarea inițială, 10 kΩ, cu care buzzerul poate suna scurt la pornirea plăcii. Tot în Rev 1.1 se adaugă dioda D2 (1N4148) în paralel cu buzzerul, cu catodul la +5 V. Calculele sunt în lucrare, secțiunile 4.4 și 6.3.
+> **Rev 1.1:** R3 este 4,7 kΩ în loc de 10 kΩ, deoarece cu valoarea inițială buzzerul putea suna scurt la pornirea plăcii. Dioda D2 (1N4148) este în paralel cu buzzerul, cu catodul la +5 V. Calculele sunt în lucrare, secțiunile 4.4 și 6.3. Imaginile din Cirkit Designer și videoclipurile arată încă varianta inițială.
 
-![Schema electrică, Rev 1.0](Imagini/Schema_electrica.png)
+![Schema electrică, Rev 1.1](Imagini/Schema_electrica.png)
 
 ## Conținut
 
@@ -28,7 +28,7 @@ Proiect de semestru la disciplina Microprocesoare, structuri și aplicații II. 
 |---|---|
 | `Cod/alarma_pir/` | programul Arduino, versiunea 2 (cea recomandată) |
 | `Cod/Motion_Sensor_Alarm/` | programul Arduino, versiunea 1 (inițială) |
-| `PCB/` | placa KiCad (rotundă, 100 mm, 2 straturi) și fișierele Gerber |
+| `PCB/` | schema și placa KiCad (rotundă, 100 mm, 2 straturi) și fișierele Gerber |
 | `Simulare/` | simularea programului, versiunea 1 (Node.js) și a etajului de ieșire (ngspice) |
 | `Cirkit/` | schema de cablare și simularea din Cirkit Designer (cu ESP32, deoarece platforma nu simulează ESP8266) |
 | `Lucrare/` | lucrarea în română și în engleză |
@@ -58,8 +58,7 @@ Simularea electrică folosește ngspice din KiCad 10, pe Windows.
 ## Stadiu
 
 - Ambele versiuni ale programului se compilează pentru ESP8266 și trec testele de pe calculator. Simulările din acest repo și pagina interactivă folosesc versiunea 1.
-- Schema și placa KiCad nu sunt încă actualizate la Rev 1.1.
-- PCB-ul trece verificarea KiCad, dar nu a fost fabricat.
+- Schema și placa (Rev 1.1) trec verificările KiCad fără erori, dar placa nu a fost fabricată. Pe placă nu există cupru sub antena Wi-Fi.
 - Montajul fizic nu a fost încă testat.
 - Videoclipul „conceptul inițial” folosește alți pini, altă carcasă și alt PCB decât varianta finală.
 
