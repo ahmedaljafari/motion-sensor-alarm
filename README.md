@@ -15,18 +15,21 @@ Proiect de semestru la disciplina Microprocesoare, structuri și aplicații II. 
 | D1 (GPIO5) | ieșirea senzorului PIR |
 | D2 (GPIO4) | buton spre GND, cu pull-up intern |
 | D5 (GPIO14) | LED, prin R2 = 220 Ω |
-| D6 (GPIO12) | baza tranzistorului BC547, prin R1 = 1 kΩ; R3 = 10 kΩ la masă |
+| D6 (GPIO12) | baza tranzistorului BC547, prin R1 = 1 kΩ; R3 = 4,7 kΩ la masă |
 | VIN | +5 V pentru senzor și buzzer |
 
-![Schema electrică](Imagini/Schema_electrica.png)
+> **R3 trebuie să fie 4,7 kΩ.** Schema, placa și imaginile (Rev 1.0) arată încă valoarea inițială, 10 kΩ, cu care buzzerul poate suna scurt la pornirea plăcii. Tot în Rev 1.1 se adaugă dioda D2 (1N4148) în paralel cu buzzerul, cu catodul la +5 V. Calculele sunt în lucrare, secțiunile 4.4 și 6.3.
+
+![Schema electrică, Rev 1.0](Imagini/Schema_electrica.png)
 
 ## Conținut
 
 | Folder | Ce conține |
 |---|---|
-| `Cod/` | programul Arduino |
+| `Cod/alarma_pir/` | programul Arduino, versiunea 2 (cea recomandată) |
+| `Cod/Motion_Sensor_Alarm/` | programul Arduino, versiunea 1 (inițială) |
 | `PCB/` | placa KiCad (rotundă, 100 mm, 2 straturi) și fișierele Gerber |
-| `Simulare/` | simularea programului (Node.js) și a etajului de ieșire (ngspice) |
+| `Simulare/` | simularea programului, versiunea 1 (Node.js) și a etajului de ieșire (ngspice) |
 | `Cirkit/` | schema de cablare și simularea din Cirkit Designer (cu ESP32, deoarece platforma nu simulează ESP8266) |
 | `Lucrare/` | lucrarea în română și în engleză |
 | `docs/` | pagina cu simularea interactivă și cele trei videoclipuri |
@@ -38,8 +41,10 @@ Proiect de semestru la disciplina Microprocesoare, structuri și aplicații II. 
 
 1. În Arduino IDE, instalează pachetul `esp8266` (testat la compilare cu versiunea 3.1.2).
 2. Alege placa **NodeMCU 1.0 (ESP-12E Module)**.
-3. Deschide `Cod/Motion_Sensor_Alarm/Motion_Sensor_Alarm.ino` și apasă Upload.
+3. Deschide `Cod/alarma_pir/alarma_pir.ino` (`logica.h` trebuie să fie în același folder) și apasă Upload.
 4. Deschide Serial Monitor la 115200 baud. Senzorul se stabilizează în primele 60 s.
+
+Față de versiunea 1, versiunea 2 lasă 15 s pentru plecare după rearmare, oprește sirena după 3 minute de alarmă continuă și arată fiecare stare printr-un semnal diferit al LED-ului.
 
 ## Rularea simulărilor
 
@@ -52,7 +57,8 @@ Simularea electrică folosește ngspice din KiCad 10, pe Windows.
 
 ## Stadiu
 
-- Programul se compilează pentru ESP8266 și trece testele din simulare.
+- Ambele versiuni ale programului se compilează pentru ESP8266 și trec testele de pe calculator. Simulările din acest repo și pagina interactivă folosesc versiunea 1.
+- Schema și placa KiCad nu sunt încă actualizate la Rev 1.1.
 - PCB-ul trece verificarea KiCad, dar nu a fost fabricat.
 - Montajul fizic nu a fost încă testat.
 - Videoclipul „conceptul inițial” folosește alți pini, altă carcasă și alt PCB decât varianta finală.
